@@ -1,3 +1,3 @@
-output "env" {
+output "noop" {
   value = []
 }

@@ -13,7 +13,8 @@ data "aws_iam_policy_document" "bedrock" {
     actions = [
       "bedrock:InvokeModel*",
       "bedrock:ListFoundationModels",
-      "bedrock:GetModel"
+      "bedrock:GetModel",
+      "bedrock:GetFoundationModelAvailability",
     ]
   }
 }
