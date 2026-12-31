@@ -8,6 +8,16 @@ EOF
   default = {}
 }
 
+variable "enable_mantle_access" {
+  description = <<EOF
+Attaches the AWS managed policy `AmazonBedrockMantleInferenceAccess` to the app role.
+This grants inference on Bedrock Mantle (`bedrock-mantle`), web search, and Marketplace subscribe for third-party models.
+EOF
+
+  type    = bool
+  default = false
+}
+
 locals {
   role_name = var.app_metadata["role_name"]
 }
