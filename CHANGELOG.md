@@ -1,3 +1,7 @@
+# 0.2.0 (Dec 31, 2026)
+* Added `enable_mantle_access` to grant Bedrock Mantle inference access.
+* Switched resource tags to `aws_tags` from the `ns` provider (upgraded to `0.13.1`).
+
 # 0.1.5 (Aug 01, 2026)
 * Added `bedrock:GetFoundationModelAvailability` access.
 

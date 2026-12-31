@@ -23,3 +23,14 @@ resource "aws_iam_role_policy_attachment" "bedrock" {
   policy_arn = aws_iam_policy.bedrock.arn
   role       = local.role_name
 }
+
+data "aws_iam_policy" "mantle_inference" {
+  count = var.enable_mantle_access ? 1 : 0
+  name  = "AmazonBedrockMantleInferenceAccess"
+}
+
+resource "aws_iam_role_policy_attachment" "mantle_inference" {
+  count      = var.enable_mantle_access ? 1 : 0
+  policy_arn = data.aws_iam_policy.mantle_inference[0].arn
+  role       = local.role_name
+}
